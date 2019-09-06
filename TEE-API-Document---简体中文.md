@@ -1,23 +1,14 @@
-# Web API
+# 可信计算平台API文档
 
-## Contents
+## 目录
 
-*  [HTTP Status](#https-tatus)
 *  [API List](#api-list)
 *  [Change Logs](#change-logs)
 *  [Unresolved issues](#unresolved-issues)
 
+## API列表
 
-## HTTP Status
-
-`200`: Success.   
-`400`: Request format error.  
-`404`: Cannot found page.  
-`500`: Server error.  
-
-## API List
-
-### common
+### 公共模块
 
 * **GET** [`/api/ping`](#get-apiping) Ping the tee server, return pong if test is successful.
 
@@ -31,8 +22,8 @@ curl http://localhost:12666/api/ping
 pong
 ```
 
-## Change Logs
+## 修改记录
 
 
-## Unresolved issues
+## 未解决的问题
 
