@@ -10,7 +10,7 @@
 
 ### 公共模块
 
-* **GET** [`/api/ping`](#get-apiping) Ping the tee server, return pong if test is successful.
+* **GET** [`/api/ping`](#get-apiping) ping可信计算平台服务器，如果测试成功则返回pong.
 
 ## GET /api/ping
 
