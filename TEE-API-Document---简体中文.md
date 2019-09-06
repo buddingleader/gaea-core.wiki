@@ -2,9 +2,9 @@
 
 ## 目录
 
-*  [API List](#api-list)
-*  [Change Logs](#change-logs)
-*  [Unresolved issues](#unresolved-issues)
+*  [API List](#API列表)
+*  [Change Logs](#修改记录)
+*  [Unresolved issues](#未解决的问题)
 
 ## API列表
 
