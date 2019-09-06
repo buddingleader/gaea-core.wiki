@@ -10,7 +10,7 @@
 
 ### 公共模块
 
-* **GET** [`/api/ping`](#get-apiping) ping可信计算平台服务器，如果测试成功则返回pong.
+* **GET** [`/api/ping`](#get-apiping) ping可信计算平台服务器，如果测试成功则返回pong。通常用来测试与服务器的网络连接是否正常。
 
 ## GET /api/ping
 
