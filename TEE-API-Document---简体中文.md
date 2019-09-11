@@ -44,6 +44,107 @@ curl http://localhost:12666/api/ping
 pong
 ```
 
+### POST /api/register
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
+### POST /api/login
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
+
+### POST /api/logout
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
+### POST /api/files
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
+### GET /api/files/:file_id
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
+### POST /v1/tee/
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
+### PUT /v1/tee/authorize/
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
+### GET /v1/tee/:id
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
+### PUT /v1/task/
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
+### GET /v1/task/:id
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
 ## 修改记录
 ### 20190906
 - 可信计算平台服务器初始版本
