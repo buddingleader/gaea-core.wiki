@@ -125,6 +125,16 @@ curl http://localhost:12666/api/ping
 pong
 ```
 
+### POST /v1/task/
+
+```shell
+# Request 
+curl http://localhost:12666/api/ping
+
+# Response
+pong
+```
+
 ### PUT /v1/task/
 
 ```shell
