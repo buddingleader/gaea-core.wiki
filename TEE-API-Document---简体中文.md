@@ -11,7 +11,7 @@
 
 ### 公共模块
 
-* **GET** [`/api/ping`](#get-apiping) ping可信计算平台服务器，如果测试成功则返回pong。通常用来测试与服务器的网络连接是否正常。
+* **GET** [`/api/ping`](#get-apiping) 服务探测。ping可信计算平台服务器，如果测试成功则返回pong。通常用来测试与服务器的网络连接是否正常。
 
 ### 用户模块
 
@@ -19,7 +19,7 @@
 * **POST** [`/api/login`](#post-apilogin) 用户登录。如果用户不存在或密码错误，则登录失败。
 * **POST** [`/api/logout`](#post-apilogout) 用户注销。注销登录的用户，接口暂不开放。
 * **POST** [`/api/files`](#get-apifiles) 上传文件。上传用户指定的文件，文件最大限制为100M。
-* **GET** [`/api/files/:file_id`](#get-apifilesfile_id) 下载文件，根据文件id下载文件，文件最大限制为100M。
+* **GET** [`/api/files/:file_id`](#get-apifilesfile_id) 下载文件。根据文件id下载文件，文件最大限制为100M。
 
 ### 数据共享模块
 
