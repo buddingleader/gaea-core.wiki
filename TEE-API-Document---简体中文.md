@@ -18,7 +18,7 @@
 * **POST** [`/api/register`](#post-apiregister) 用户注册。如果用户已存在，则注册失败。
 * **POST** [`/api/login`](#post-apilogin) 用户登录。如果用户不存在或密码错误，则登录失败。
 * **POST** [`/api/logout`](#post-apilogout) 用户注销。注销登录的用户，接口暂不开放。
-* **POST** [`/api/files`](#get-apifiles) 上传文件。上传用户指定的文件，文件最大限制为100M。
+* **POST** [`/api/files`](#post-apifiles) 上传文件。上传用户指定的文件，文件最大限制为100M。
 * **GET** [`/api/files/:file_id`](#get-apifilesfile_id) 下载文件。根据文件id下载文件，文件最大限制为100M。
 
 ### 数据共享模块
@@ -48,51 +48,48 @@ pong
 
 ```shell
 # Request 
-curl http://localhost:12666/api/ping
+curl -X POST http://localhost:12666/api/register -d '{"user_name":"AAAAAAAAA", "password":"asdfasf23f23", "public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293", "secret_priv_key": "asdf241va"}' -H 'content-type: application/json'
 
 # Response
-pong
+{"user":{"id":"9fe2dd4f-37ab-4f01-8499-2e4f80d5b93b","user_name":"AAAAAAAAA","password":"asdfasf23f23","public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293","secret_priv_key":"asdf241va"}}
 ```
 
 ### POST /api/login
 
 ```shell
 # Request 
-curl http://localhost:12666/api/ping
+curl -X POST http://localhost:12666/api/login -d '{"user_name":"AAAAAAAAA", "password":"asdfasf23f23"}' -H 'content-type: application/json'
+
 
 # Response
-pong
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1NjgyNzA5NzMsImlzcyI6IkJ1ZGRpbmcgVGVjaG5vbG9neSIsInN1YiI6IkJhc2ljIFByb2R1Y3QiLCJ1c3IiOiJBQUFBQUFBQUEifQ.kcz38v_k2eDwx5P3vqnec7snpS9zswRyEzk_7UQRe3Q","user":{"id":"9fe2dd4f-37ab-4f01-8499-2e4f80d5b93b","user_name":"AAAAAAAAA","password":"asdfasf23f23","public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293","secret_priv_key":"asdf241va"}}
 ```
-
 
 ### POST /api/logout
 
-```shell
-# Request 
-curl http://localhost:12666/api/ping
-
-# Response
-pong
-```
+`暂不开放`
 
 ### POST /api/files
 
 ```shell
 # Request 
-curl http://localhost:12666/api/ping
+curl -X POST http://localhost:12666/api/files -F "file=@/home/rabbit/DigbyShadows.png" -H "Content-Type: multipart/form-data"
 
 # Response
-pong
+{"file_id":"4f8f8dc55cacc240514d0d6cc8a03b080ac5ec76a0eb2ace5288ff0a0d3e4311"}
 ```
 
-### GET /api/files/:file_id
+### POST /api/files/:file_id
 
 ```shell
 # Request 
-curl http://localhost:12666/api/ping
+# Enter in the browser:
+http://localhost:12666/api/files/4f8f8dc55cacc240514d0d6cc8a03b080ac5ec76a0eb2ace5288ff0a0d3e4311
 
 # Response
-pong
+# download a file in browser named 4f8f8dc55cacc240514d0d6cc8a03b080ac5ec76a0eb2ace5288ff0a0d3e4311
+
+
 ```
 
 ### POST /v1/tee/
