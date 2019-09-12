@@ -89,7 +89,6 @@ http://localhost:12666/api/files/4f8f8dc55cacc240514d0d6cc8a03b080ac5ec76a0eb2ac
 # Response
 # download a file in browser named 4f8f8dc55cacc240514d0d6cc8a03b080ac5ec76a0eb2ace5288ff0a0d3e4311
 
-
 ```
 
 ### POST /v1/tee/
