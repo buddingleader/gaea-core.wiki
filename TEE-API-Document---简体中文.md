@@ -46,6 +46,9 @@ pong
 
 ### POST /api/register
 
+接口说明：
+1. password用md5或者sha256加密，加密结果采用十六进制或base64编码，比如，用户输入的密码是123456，而接口传输的密码是
+
 ```shell
 # Request 
 curl -X POST http://localhost:12666/api/register -d '{"user_name":"AAAAAAAAA", "password":"asdfasf23f23", "public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293", "secret_priv_key": "asdf241va"}' -H 'content-type: application/json'
