@@ -153,38 +153,51 @@ curl "http://localhost:8060/v1/tee/2a42c54a04115354d2b77a2b89fac2079b548075fe96a
 
 ### POST /v1/task/
 
+接口说明：创建可信计算任务
+1. 必输字段：data_id[],algorithm_id。data_id[]是参与计算任务的数据id，用逗号拼接。algorithm_id是算法在链上的id。
+2. 非必输字段：result_address，signatures。result_address是在容器中计算tee结果的地址。默认是/tmp/teedata。signatures是用户（们）对summary做的签名，暂不开放。
+3. 返回的result是任务id。
+
 ```shell
 # Request 
-curl http://localhost:12666/api/ping
+curl -sX POST "http://localhost:8060/v1/task/" -H  "accept: application/json" -H  "content-type: application/x-www-form-urlencoded" -d "data_id[]=$A_result_id,$B_result_id,$C_result_id&algorithm_id=$resume_result_id"
 
 # Response
-pong
+{"code":"000000","message":"","result":"4000b112dc92888e83b3cc9eaa414bb365599e7a689f7f66cc902c5cba6d6168","success":true}
 ```
 
 ### PUT /v1/task/
 
+接口说明：执行可信计算任务
+1. 必输字段：task_id，executor。task_id是任务id，创建任务时返回。executor是任务执行者，为用户的公钥public_key。
+2. 非必输字段：container_type，signatures。container_type是可信执行环境的选择，0-docker 1-subdocker，默认为0。signatures是用户（们）对summary做的签名，暂不开放。
+3. 返回的result是执行id，用来下载用户加密的执行日志。
+
 ```shell
 # Request 
-curl http://localhost:12666/api/ping
+curl -sX PUT "http://localhost:8060/v1/task/" -F "task_id=$task_id" -F "executor=$A_owner" -F "container_type=1"
 
 # Response
-pong
+{"code":"000000","message":"","result":"662cb7ad704fd826e5ec20fd51f859e6506e9b99ccb15949d208a85b403ed5fe","success":true}
 ```
 
 ### GET /v1/task/:id
 
+接口说明：根据任务id查询可信计算任务
+1. 地址中的id即创建任务时接口返回的id。
+
 ```shell
 # Request 
-curl http://localhost:12666/api/ping
+curl -sX GET "http://localhost:8060/v1/task/662cb7ad704fd826e5ec20fd51f859e6506e9b99ccb15949d208a85b403ed5fe" -H  "accept: application/json"
 
-# Response
-pong
+# Response - 待补充
 ```
 
 ## 修改记录
 ### 20190906
 - 可信计算平台服务器初始版本
-
+- 增补数据共享和可信计算模块
 
 ## 未解决的问题
 
+- 暂无
