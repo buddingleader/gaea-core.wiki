@@ -36,6 +36,9 @@
 ## API接口调用示例列表
 ### GET /api/ping
 
+接口说明：服务探测
+1. 若服务器返回pong，则说明与服务器通讯成功，能正常提供服务。
+
 ```shell
 # Request 
 curl http://localhost:12666/api/ping
@@ -46,33 +49,43 @@ pong
 
 ### POST /api/register
 
-接口说明：
-1. password用md5或者sha256加密，加密结果采用十六进制或base64编码，比如，用户输入的密码是123456，而接口传输的密码是
+接口说明：用户注册
+1. `password`出于安全考虑，**建议**使用之前先用sha256或md5散列后，采用hex或base64编码。比如，用户输入的密码是'123456'，而经过sha256散列并hex编码后的密码是'8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92'；
+2. 公私钥对采用NIST P-256标准生成，也即secp256r1或p256。`public_key`为公钥的hex编码，`secret_priv_key`**建议**为加密的私钥的hex编码（客户端可自己考量，主要是客户端自己使用，这里不做要求），具体过程为：先导出私钥的hex编码，然后采用aes加密，密钥为用户的源密码（比如'123456'），加密后的结果采用hex或base64编码。
+3. 将公钥和加密的私钥存入服务器，是为了不必让客户还额外的找地方导出存储公私钥，只需要记住用户名和密码即可。
 
 ```shell
 # Request 
-curl -X POST http://localhost:12666/api/register -d '{"user_name":"AAAAAAAAA", "password":"asdfasf23f23", "public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293", "secret_priv_key": "asdf241va"}' -H 'content-type: application/json'
+curl -X POST http://localhost:12666/api/register -d '{"user_name":"AAAAAAAAA", "password":"8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", "public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293", "secret_priv_key": "asdf241va"}' -H 'content-type: application/json'
 
 # Response
-{"user":{"id":"9fe2dd4f-37ab-4f01-8499-2e4f80d5b93b","user_name":"AAAAAAAAA","password":"asdfasf23f23","public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293","secret_priv_key":"asdf241va"}}
+{"user":{"id":"cdd748d2-27da-4ef3-ace6-82b569dfe021","user_name":"AAAAAAAAA","password":"8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92","public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293","secret_priv_key":"asdf241va"}}
 ```
 
 ### POST /api/login
 
+接口说明：用户登录
+1. token目前服务端是关闭校验模式，客户端可以暂时不必将token令牌放入请求头中。
+2. user用户信息（主要是公私钥对）需要保存在浏览器cookie，后续接口需要利用公私钥签名或做密钥交换等。
+
 ```shell
 # Request 
-curl -X POST http://localhost:12666/api/login -d '{"user_name":"AAAAAAAAA", "password":"asdfasf23f23"}' -H 'content-type: application/json'
+curl -X POST http://localhost:12666/api/login -d '{"user_name":"AAAAAAAAA", "password":"8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"}' -H 'content-type: application/json'
 
 
 # Response
-{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1NjgyNzA5NzMsImlzcyI6IkJ1ZGRpbmcgVGVjaG5vbG9neSIsInN1YiI6IkJhc2ljIFByb2R1Y3QiLCJ1c3IiOiJBQUFBQUFBQUEifQ.kcz38v_k2eDwx5P3vqnec7snpS9zswRyEzk_7UQRe3Q","user":{"id":"9fe2dd4f-37ab-4f01-8499-2e4f80d5b93b","user_name":"AAAAAAAAA","password":"asdfasf23f23","public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293","secret_priv_key":"asdf241va"}}
+{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1Njg4NjQyNjEsImlzcyI6IkJ1ZGRpbmcgVGVjaG5vbG9neSIsInN1YiI6IkJhc2ljIFByb2R1Y3QiLCJ1c3IiOiJBQUFBQUFBQUEifQ.EtuqP7wbxBJojBAnGAraB9bH9FvoaCfx_qdd2954EkI","user":{"id":"cdd748d2-27da-4ef3-ace6-82b569dfe021","user_name":"AAAAAAAAA","password":"8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92","public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293","secret_priv_key":"asdf241va"}}
 ```
 
 ### POST /api/logout
 
-`暂不开放`
+接口说明：用户注销
+1. `暂不开放`
 
 ### POST /api/files
+
+接口说明：上传文件
+1. 暂时不开放将用户存储的数据放入用户空间功能，现功能是将用户存储的数据放入临时空间。临时空间最大为4GB。
 
 ```shell
 # Request 
@@ -83,6 +96,9 @@ curl -X POST http://localhost:12666/api/files -F "file=@/home/rabbit/DigbyShadow
 ```
 
 ### POST /api/files/:file_id
+
+接口说明：下载文件
+1. 返回结果是一个文件的二进制流，客户端可以保存在文件中，或者在代码中直接处理。
 
 ```shell
 # Request 
@@ -95,6 +111,9 @@ http://localhost:12666/api/files/4f8f8dc55cacc240514d0d6cc8a03b080ac5ec76a0eb2ac
 ```
 
 ### POST /v1/tee/
+
+接口说明：上传共享数据
+1. 
 
 ```shell
 # Request 
