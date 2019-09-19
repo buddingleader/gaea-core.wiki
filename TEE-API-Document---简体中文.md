@@ -113,34 +113,42 @@ http://localhost:12666/api/files/4f8f8dc55cacc240514d0d6cc8a03b080ac5ec76a0eb2ac
 ### POST /v1/tee/
 
 接口说明：上传共享数据
-1. 
+1. 必输字段：summary，decription，owner。summary是源数据的sha256哈希并hex编码结果，decription是用户对数据的描述，owner是登录接口返回的public_key。
+2. 非必输字段：ciphertext，signatures。ciphertext是一段加密密文，用户密码经过aes加密某段数据并hex编码后的结果。signatures是用户（们）对summary做的签名，暂不开放。
+3. 结果中的result是数据id，即数据在链上的id。
 
 ```shell
 # Request 
-curl http://localhost:12666/api/ping
+curl -sX POST "http://localhost:8060/v1/tee/" -H  "accept: application/json" -H  "content-type: application/x-www-form-urlencoded" -d "ciphertext='A.secret'&summary='A.summary'&description='B_description'&owner='A_public_key'"
 
 # Response
-pong
+{"code":"000000","message":"","result":"2a42c54a04115354d2b77a2b89fac2079b548075fe96ae91faae74df3c9b93d3","success":true}
 ```
 
 ### PUT /v1/tee/authorize/
 
+接口请求：数据授权
+1. 必输字段：id,status,message。id是数据请求的id，在任务信息中的data_notifications中可以找到，每个数据都有自己对应的请求id。status是授权结果，1-同意，2-拒绝。message，授权信息，若同意授权，则是用户数据加密文件的地址，若拒绝授权，则是拒绝理由。encryptedType，数据文件加密类型，0-不加密，1-仅加密地址，2-仅加密数据，3-全加密。
+2. 非必输字段：dataStoreType，signatures。dataStoreType是数据存储地址，0-服务器，1-微软云，目前仅开放0-服务器。signatures是用户（们）对summary做的签名，暂不开放。
+
 ```shell
 # Request 
-curl http://localhost:12666/api/ping
+curl -sX PUT "http://localhost:8060/v1/tee/authorize/" -H  "accept: application/json" -H  "content-type: application/x-www-form-urlencoded" -d "id='notification_A_id'&status=1&message='A_data_address'&encryptedType=1"
 
-# Response
-pong
+# Response - 待补充
+
 ```
 
 ### GET /v1/tee/:id
+接口说明：根据数据id查询共享数据
+1. 地址中的id即上传时接口返回的id。
 
 ```shell
 # Request 
-curl http://localhost:12666/api/ping
+curl "http://localhost:8060/v1/tee/2a42c54a04115354d2b77a2b89fac2079b548075fe96ae91faae74df3c9b93d3"
 
 # Response
-pong
+{"code":"000000","message":"","result":{"id":"2a42c54a04115354d2b77a2b89fac2079b548075fe96ae91faae74df3c9b93d3","ciphertext":"'A.secret'","summary":"'A.summary'","description":"'B_description'","owner":"'A_public_key'","createSeconds":1568861463,"uploadSeconds":1568861463,"signatures":[""]},"success":true}
 ```
 
 ### POST /v1/task/
