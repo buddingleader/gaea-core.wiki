@@ -113,16 +113,17 @@ http://localhost:12666/api/files/4f8f8dc55cacc240514d0d6cc8a03b080ac5ec76a0eb2ac
 ### POST /v1/tee/
 
 接口说明：上传共享数据
-1. 必输字段：summary，decription，owner。summary是源数据的sha256哈希并hex编码结果，decription是用户对数据的描述，owner是登录接口返回的public_key。
-2. 非必输字段：ciphertext，signatures。ciphertext是一段加密密文，用户密码经过aes加密某段数据并hex编码后的结果。signatures是用户（们）对summary做的签名，暂不开放。
+1. 必输字段：hash，decription，owner。hash是源数据的sha256哈希并hex编码结果，decription是用户对数据的描述，owner是登录接口返回的public_key。
+2. 非必输字段：data，signatures。data是一段加密密文，用户密码经过aes加密某段数据并hex编码后的结果。signatures是用户（们）对hash做的签名，暂不开放。
 3. 结果中的result是数据id，即数据在链上的id。
 
 ```shell
 # Request 
-curl -sX POST "http://localhost:8060/v1/tee/" -H  "accept: application/json" -H  "content-type: application/x-www-form-urlencoded" -d "ciphertext='A.secret'&summary='A.summary'&description='B_description'&owner='A_public_key'"
+curl -sX POST "http://localhost:12666/api/tee/data" -H  "accept: application/json" -H  "content-type: application/x-www-form-urlencoded" -d '{"data":"A.secret", "hash":"7db880f9b7ebf56ae271497ca98edc4743efec62f7228e77644940cc95d95263", "description":"A_个人简历", "owner":"04afa7fd538c18fbfa23aa9d2c010af17e8d6b1c1c7f6e9e33bea03a5841d7455a5f112a64dc63266a99c381e3887e22035c2bcb10f8d3510291bb8bbc19bb31b3"}' 
 
 # Response
-{"code":"000000","message":"","result":"2a42c54a04115354d2b77a2b89fac2079b548075fe96ae91faae74df3c9b93d3","success":true}
+{"data":{"id":"419a778361f986114f74839902e09f675244d35a4cae855556f098f21f76e5b2","data":"A.secret","hash":"7db880f9b7ebf56ae271497ca98edc4743efec62f7228e77644940cc95d95263","description":"A_个人简历","owner":"04afa7fd538c18fbfa23aa9d2c010af17e8d6b1c1c7f6e9e33bea03a5841d7455a5f112a64dc63266a99c381e3887e22035c2bcb10f8d3510291bb8bbc19bb31b3","create_seconds":1568957303,"update_seconds":1568957303}}
+
 ```
 
 ### PUT /v1/tee/authorize/
