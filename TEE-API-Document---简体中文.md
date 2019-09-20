@@ -173,10 +173,10 @@ curl -sX POST "http://localhost:12666/api/tee/data" -H  "accept: application/jso
 
 ```shell
 # Request 
-curl -sX PUT "http://localhost:8060/v1/tee/authorize/" -H  "accept: application/json" -H  "content-type: application/x-www-form-urlencoded" -d "id='notification_A_id'&status=1&message='A_data_address'&encryptedType=1"
+curl -sX PUT "http://localhost:8060/v1/tee/authorize/" -H  "accept: application/json" -H  "content-type: application/x-www-form-urlencoded" -d "id=5b27a50d9d9b629c54233e5ff5a03a32bedf4dcf083a27901c81aa622031a38d&status=1&message=A_data_address&encryptedType=1"
 
-# Response - 待补充
-
+# Response
+{"code":"000000","message":"","result":"Authorized successfully","success":true}
 ```
 
 ### GET /v1/tee/:id
@@ -185,7 +185,7 @@ curl -sX PUT "http://localhost:8060/v1/tee/authorize/" -H  "accept: application/
 
 ```shell
 # Request 
-curl "http://localhost:8060/v1/tee/2a42c54a04115354d2b77a2b89fac2079b548075fe96ae91faae74df3c9b93d3"
+curl "http://localhost:8060/v1/tee/6ac2a7ff76ac29130afa8e837a0b530f845c358f61081dfab12bdd69db626304"
 
 # Response
 {"code":"000000","message":"","result":{"id":"2a42c54a04115354d2b77a2b89fac2079b548075fe96ae91faae74df3c9b93d3","ciphertext":"'A.secret'","summary":"'A.summary'","description":"'B_description'","owner":"'A_public_key'","createSeconds":1568861463,"uploadSeconds":1568861463,"signatures":[""]},"success":true}
@@ -228,9 +228,41 @@ curl -sX PUT "http://localhost:8060/v1/task/" -F "task_id=$task_id" -F "executor
 
 ```shell
 # Request 
-curl -sX GET "http://localhost:8060/v1/task/662cb7ad704fd826e5ec20fd51f859e6506e9b99ccb15949d208a85b403ed5fe" -H  "accept: application/json"
+curl -sX GET "http://localhost:8060/v1/task/101dab5aa886f30aa625db89fc9508220135f149b714b34b69d5e3dbc0dbea39" -H  "accept: application/json"
 
-# Response - 待补充
+# Response
+{
+	"code": "000000",
+	"message": "",
+	"result": {
+		"id": "101dab5aa886f30aa625db89fc9508220135f149b714b34b69d5e3dbc0dbea39",
+		"dataIDs": ["e8fb37aa4a5f31dfa51c42a91e3890e4f155ced5d0242eb9ec3786a908ff3fe1", "068c0519adc7ff7197d0f261e23c4e34eacd1c49bc76f8d16656e5e71e5d8eaf", "645d987d4f834be439c5eed78ab099b5b66bac9e2d8c3aaf5dd2d8b385ffc6e8"],
+		"algorithmID": "6ac2a7ff76ac29130afa8e837a0b530f845c358f61081dfab12bdd69db626304",
+		"containerType": 0,
+		"resultAddress": "/home/rabbit/teetest/101dab5aa886f30aa625db89fc9508220135f149b714b34b69d5e3dbc0dbea39",
+		"dataNotifications": {
+			"068c0519adc7ff7197d0f261e23c4e34eacd1c49bc76f8d16656e5e71e5d8eaf": "5b27a50d9d9b629c54233e5ff5a03a32bedf4dcf083a27901c81aa622031a38d",
+			"645d987d4f834be439c5eed78ab099b5b66bac9e2d8c3aaf5dd2d8b385ffc6e8": "bb6bce2c5c44df218f691591af4cdb0ede60a5c21692880984a3c3991131e774",
+			"e8fb37aa4a5f31dfa51c42a91e3890e4f155ced5d0242eb9ec3786a908ff3fe1": "a2066e28a0e0ae4f002abccb37d45b3bd8ee587f62acb6a282781344c80e20c9"
+		},
+		"createSeconds": 1568961157,
+		"uploadSeconds": 1568961157,
+		"evidenceHash": {
+			"data": ["0x7db880f9b7ebf56ae271497ca98edc4743efec62f7228e77644940cc95d95263", "0x2a53c08f85fe16de91716207755ec0948d220723b19f8d3c4b2fd347ff534ba4", "0x31adc43ec3d66f481f471f9dd93bdf2dba8d375ac996e29da0fbff57a0a2370f"],
+			"algorithm": "b12e96d23654fceb321c812fcf39df13b64ee6984140ecfb08e4bf4548206441",
+			"result": "",
+			"log": ""
+		},
+		"requester": "048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293",
+		"partners": {
+			"0x04afa7fd538c18fbfa23aa9d2c010af17e8d6b1c1c7f6e9e33bea03a5841d7455a5f112a64dc63266a99c381e3887e22035c2bcb10f8d3510291bb8bbc19bb31b3": {},
+			"0x04e2a507e470889fbc843a0d14c3ec246d44f73e165510f64e7df64f8aba137f51e5c8f8a95a802849b431bc7b69919f8adcb7b83a61d3523805a9ab58be517dee": {},
+			"0x04e5545b8bee8095dc29c4f6e855265ddef7afb43235dc8f46c3039f7d8921439194503012cac954e01117f09ee4fa41a88f17a44e259d4dcccdad535141d99997": {}
+		},
+		"executor": ""
+	},
+	"success": true
+}
 ```
 
 ## 修改记录
