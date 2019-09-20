@@ -56,10 +56,23 @@ pong
 
 ```shell
 # Request 
-curl -X POST http://localhost:12666/api/register -d '{"user_name":"AAAAAAAAA", "password":"8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92", "public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293", "secret_priv_key": "asdf241va"}' -H 'content-type: application/json'
+curl -X POST http://localhost:12666/api/register -d '{
+	"user_name": "AAAAAAAAA",
+	"password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+	"public_key": "308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293",
+	"secret_priv_key": "asdf241va"
+}' -H 'content-type: application/json'
 
 # Response
-{"user":{"id":"cdd748d2-27da-4ef3-ace6-82b569dfe021","user_name":"AAAAAAAAA","password":"8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92","public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293","secret_priv_key":"asdf241va"}}
+{
+	"user": {
+		"id": "9ff7bdf6-7905-4b0a-80ba-efc321463d04",
+		"user_name": "AAAAAAAAA",
+		"password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+		"public_key": "308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293",
+		"secret_priv_key": "asdf241va"
+	}
+}
 ```
 
 ### POST /api/login
@@ -70,11 +83,23 @@ curl -X POST http://localhost:12666/api/register -d '{"user_name":"AAAAAAAAA", "
 
 ```shell
 # Request 
-curl -X POST http://localhost:12666/api/login -d '{"user_name":"AAAAAAAAA", "password":"8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"}' -H 'content-type: application/json'
+curl -X POST http://localhost:12666/api/login -d '{
+	"user_name": "AAAAAAAAA",
+	"password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
+}' -H 'content-type: application/json'
 
 
 # Response
-{"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1Njg4NjQyNjEsImlzcyI6IkJ1ZGRpbmcgVGVjaG5vbG9neSIsInN1YiI6IkJhc2ljIFByb2R1Y3QiLCJ1c3IiOiJBQUFBQUFBQUEifQ.EtuqP7wbxBJojBAnGAraB9bH9FvoaCfx_qdd2954EkI","user":{"id":"cdd748d2-27da-4ef3-ace6-82b569dfe021","user_name":"AAAAAAAAA","password":"8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92","public_key":"308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293","secret_priv_key":"asdf241va"}}
+{
+	"access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE1Njg4NjQyNjEsImlzcyI6IkJ1ZGRpbmcgVGVjaG5vbG9neSIsInN1YiI6IkJhc2ljIFByb2R1Y3QiLCJ1c3IiOiJBQUFBQUFBQUEifQ.EtuqP7wbxBJojBAnGAraB9bH9FvoaCfx_qdd2954EkI",
+	"user": {
+		"id": "cdd748d2-27da-4ef3-ace6-82b569dfe021",
+		"user_name": "AAAAAAAAA",
+		"password": "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92",
+		"public_key": "308187020100301306072a8648ce3d020106082a8648ce3d030107046d306b02010104202d130ea6dac76fcae718fbd20bf146643aa66fe6e5902975d2c5ed6ab3bcb5e2a144034200048f03f8321b00a4466f4bf4be51c91898cd50d8cc64c6ecf53e73443e348d5925a16f88c8952b78ebac2dc277a2cc54c77b4c3c07830f49629b689edf63086293",
+		"secret_priv_key": "asdf241va"
+	}
+}
 ```
 
 ### POST /api/logout
@@ -119,11 +144,25 @@ http://localhost:12666/api/files/4f8f8dc55cacc240514d0d6cc8a03b080ac5ec76a0eb2ac
 
 ```shell
 # Request 
-curl -sX POST "http://localhost:12666/api/tee/data" -H  "accept: application/json" -H  "content-type: application/x-www-form-urlencoded" -d '{"data":"A.secret", "hash":"7db880f9b7ebf56ae271497ca98edc4743efec62f7228e77644940cc95d95263", "description":"A_个人简历", "owner":"04afa7fd538c18fbfa23aa9d2c010af17e8d6b1c1c7f6e9e33bea03a5841d7455a5f112a64dc63266a99c381e3887e22035c2bcb10f8d3510291bb8bbc19bb31b3"}' 
+curl -sX POST "http://localhost:12666/api/tee/data" -H  "accept: application/json" -H  "content-type: application/x-www-form-urlencoded" -d '{
+	"data": "A.secret",
+	"hash": "7db880f9b7ebf56ae271497ca98edc4743efec62f7228e77644940cc95d95263",
+	"description": "A_个人简历",
+	"owner": "04afa7fd538c18fbfa23aa9d2c010af17e8d6b1c1c7f6e9e33bea03a5841d7455a5f112a64dc63266a99c381e3887e22035c2bcb10f8d3510291bb8bbc19bb31b3"
+}' 
 
 # Response
-{"data":{"id":"419a778361f986114f74839902e09f675244d35a4cae855556f098f21f76e5b2","data":"A.secret","hash":"7db880f9b7ebf56ae271497ca98edc4743efec62f7228e77644940cc95d95263","description":"A_个人简历","owner":"04afa7fd538c18fbfa23aa9d2c010af17e8d6b1c1c7f6e9e33bea03a5841d7455a5f112a64dc63266a99c381e3887e22035c2bcb10f8d3510291bb8bbc19bb31b3","create_seconds":1568957303,"update_seconds":1568957303}}
-
+{
+	"data": {
+		"id": "419a778361f986114f74839902e09f675244d35a4cae855556f098f21f76e5b2",
+		"data": "A.secret",
+		"hash": "7db880f9b7ebf56ae271497ca98edc4743efec62f7228e77644940cc95d95263",
+		"description": "A_个人简历",
+		"owner": "04afa7fd538c18fbfa23aa9d2c010af17e8d6b1c1c7f6e9e33bea03a5841d7455a5f112a64dc63266a99c381e3887e22035c2bcb10f8d3510291bb8bbc19bb31b3",
+		"create_seconds": 1568957303,
+		"update_seconds": 1568957303
+	}
+}
 ```
 
 ### PUT /v1/tee/authorize/
